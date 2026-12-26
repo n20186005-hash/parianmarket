@@ -1,7 +1,7 @@
 /* Service Worker — Guía de El Parián Puebla (parianmarket.com) */
 const VERSION = 'elparian-v2';
-const SHELL_CACHE = 'elparian-shell-v2';
-const ASSET_CACHE = 'elparian-assets-v2';
+const SHELL_CACHE = 'elparian-shell-v3';
+const ASSET_CACHE = 'elparian-assets-v3';
 
 const SHELL = [
   '/',

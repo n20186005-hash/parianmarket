@@ -83,7 +83,7 @@ export const content = {
     weather: {
       eyebrow: 'Antes de salir',
       h2: 'Clima en el Centro de Puebla',
-      lead: 'Condiciones actuales y pronóstico de varios días para planear tu visita a El Parián. Se actualiza cada vez que abres la página.'
+      lead: 'Selecciona el estado y el municipio de Puebla en el buscador del pronóstico oficial antes de visitar El Parián.'
     },
     servicios: {
       eyebrow: 'Servicios y comodidades',
@@ -189,7 +189,7 @@ export const content = {
       footerCookies: 'Configuración de cookies',
       footerSources: 'Fuentes públicas',
       footerNotes: [
-        'Este sitio es un proyecto independiente y sin fines de lucro de información para visitantes; no tiene relación de dependencia con el H. Ayuntamiento de Puebla, el Gobierno del Estado de Puebla, la Secretaría de Turismo del Gobierno de México ni con la administración del mercado.',
+        'Este sitio es un proyecto independiente de información para visitantes; no tiene relación de dependencia con el H. Ayuntamiento de Puebla, el Gobierno del Estado de Puebla, la Secretaría de Turismo del Gobierno de México ni con la administración del mercado.',
         'Las fuentes específicas se enlazan en el contenido. Los planes de visita son sugerencias editoriales; confirma con cada proveedor sus horarios y condiciones. No contiene recomendaciones comerciales pagadas.',
         'Las tres ilustraciones originales se identifican como conceptuales y se ofrecen bajo CC0. Créditos y archivos: /CREDITS.txt.',
         '© 2026 Guía de El Parián Puebla. Ilustraciones originales: CC0; otros contenidos según sus derechos aplicables.'
@@ -274,7 +274,7 @@ export const content = {
     weather: {
       eyebrow: 'Before you go',
       h2: 'Weather in Puebla City Center',
-      lead: 'Current conditions and a multi-day forecast to plan your visit to El Parián. It refreshes every time you open the page.'
+      lead: 'Choose Puebla as both the state and municipality in the official forecast before visiting El Parián.'
     },
     servicios: {
       eyebrow: 'Services and amenities',
@@ -380,7 +380,7 @@ export const content = {
       footerCookies: 'Cookie settings',
       footerSources: 'Public sources',
       footerNotes: [
-        'This site is an independent, non-profit information project for visitors; it has no dependency relationship with the H. Ayuntamiento de Puebla, the Government of the State of Puebla, the Tourism Secretariat of the Government of Mexico, or the market administration.',
+        'This site is an independent information project for visitors; it has no dependency relationship with the H. Ayuntamiento de Puebla, the Government of the State of Puebla, the Tourism Secretariat of the Government of Mexico, or the market administration.',
         'Specific sources are linked in the content. Visit plans are editorial suggestions; confirm hours and conditions with each provider. It contains no paid commercial recommendations.',
         'Original illustrations are labelled conceptual and offered under CC0.',
         '© 2026 Guía de El Parián Puebla. Original illustrations: CC0; other content subject to its applicable rights.'
