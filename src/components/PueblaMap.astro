@@ -102,6 +102,23 @@ const faq = [
       <strong>{path && locale==='es' ? <a href={path}>{name}</a> : name}</strong> · {time}<br/>{detail}
     </li>)}</ol>
     <a href={locale==='en' && i===0 ? '/en/#artesanias' : r.link}>{r.label}</a>
+    {i === 0 && (
+      <aside class="private-walk" aria-labelledby="walk-title">
+        <h3 id="walk-title">{t('¿Prefieres recorrer Puebla con guía?', 'Would you like a guide for your Puebla walk?')}</h3>
+        <p>{t(
+          'El recorrido privado a pie dura unas tres horas y pasa por la Catedral, el Zócalo y el Barrio del Artista. El itinerario de Viator dedica unos 15 minutos a El Parián. La entrada al mercado es gratuita. Pagas por la visita guiada. Si quieres comparar artesanías con calma, sigue la ruta de arriba por tu cuenta.',
+          'The private walking tour takes about three hours and visits the cathedral, the Zócalo and Barrio del Artista. Viator lists about 15 minutes at El Parián. Market entry is free. The fee covers the guided walk. For more time to compare crafts, follow the self-guided route above.'
+        )}</p>
+        <p class="commission" id="walk-disclosure">{t(
+          'Enlace de afiliado. Podemos recibir una comisión si reservas a través de este enlace de Viator.',
+          'Affiliate link. We may earn a commission if you book through this Viator link.'
+        )}</p>
+        <a class="walk-price" aria-describedby="walk-disclosure" rel="sponsored"
+           href={'https://www.viator.com/tours/Puebla-City/Private-Walking-Tour-of-Puebla-City/d50490-5636499P1?pid=P00339361&mcid=42383&medium=link&campaign=parianmarket-com'}>
+          {t('Ver precio del tour en Viator', 'Check tour price on Viator')}
+        </a>
+      </aside>
+    )}
   </section>)}
   <section>
     <h2>{t('Antes de salir','Before you go')}</h2>
@@ -126,5 +143,12 @@ ol{padding-left:1.7rem}li{margin:1rem 0;padding-left:.4rem}li::marker{color:var(
 section a{color:var(--blue);text-decoration:underline}a:focus-visible,summary:focus-visible{outline:3px solid var(--blue)}
 summary{display:list-item}
 @media(max-width:720px){.key{grid-template-columns:1fr}}
+.private-walk{margin-top:1.5rem;padding:1.25rem;border:1px solid #cbb79d;border-radius:16px;background:#fff}
+.private-walk h3{margin:0;font-size:1.5rem;color:var(--blue2)}
+.private-walk .commission{font-size:1rem;line-height:1.5;margin:1rem 0 .75rem}
+.private-walk .walk-price{display:flex;align-items:center;justify-content:center;width:min(100%,320px);min-height:64px;padding:12px 16px;background:#123e71;color:#fff;font-size:18px;font-weight:800;line-height:1.3;text-align:center;text-decoration:none;border-radius:12px;scroll-margin-block:120px}
+.private-walk .walk-price:hover{background:#092948;text-decoration:underline}
+.private-walk .walk-price:focus-visible{outline:3px solid #923313;outline-offset:4px}
+@media(max-width:720px){.private-walk .walk-price{width:100%}}
 </style>
 

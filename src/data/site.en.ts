@@ -140,7 +140,7 @@ export const faqs = [
   },
   {
     q: 'Where to eat near El Parián?',
-    a: 'The city-center area concentrates fondas, cafés and restaurants of Pueblan and Mexican cuisine. This guide does not prioritize specific businesses: look for mole poblano, chalupas, cemitas, molotes and traditional sweets.'
+    a: 'The city-center area concentrates fondas, cafés and restaurants of Pueblan and Mexican cuisine. Look for mole poblano, chalupas, cemitas, molotes and traditional sweets.'
   },
   {
     q: 'Is it accessible for people with reduced mobility?',

@@ -171,7 +171,7 @@ export const faqs = [
   },
   {
     q: '¿Dónde comer cerca de El Parián?',
-    a: 'La zona del primer cuadro concentra fondas, cafeterías y restaurantes de cocina poblana y mexicana. Esta guía no prioriza negocios concretos: busca mole poblano, chalupas, cemitas, molotes y dulces tradicionales.'
+    a: 'La zona del primer cuadro concentra fondas, cafeterías y restaurantes de cocina poblana y mexicana. Busca mole poblano, chalupas, cemitas, molotes y dulces tradicionales.'
   },
   {
     q: '¿Es accesible para personas con movilidad reducida?',

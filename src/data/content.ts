@@ -88,7 +88,7 @@ export const content = {
     servicios: {
       eyebrow: 'Servicios y comodidades',
       h2: 'Lo que hay alrededor del mercado',
-      lead: 'El Parián no anuncia servicios propios para visitantes, pero el primer cuadro del Centro Histórico ofrece lo necesario para una visita cómoda. Esta guía menciona tipos de servicio, no negocios concretos.'
+      lead: 'El Parián no anuncia servicios propios para visitantes, pero el primer cuadro del Centro Histórico ofrece lo necesario para una visita cómoda. Esta sección describe los servicios de la zona.'
     },
     comoLlegar: {
       eyebrow: 'Movilidad',
@@ -119,7 +119,7 @@ export const content = {
       h2: 'Sabores y lugares cercanos',
       lead: 'El Parián funciona mejor como una parada dentro de un paseo por el Centro Histórico.',
       cards: [
-        { cls: 'nearby food', span: 'Comer', h3: 'Sabores poblanos', text: 'Busca mole poblano, chalupas, cemitas, molotes y dulces tradicionales. La zona del Centro Histórico concentra múltiples opciones; esta guía no prioriza negocios concretos.' },
+        { cls: 'nearby food', span: 'Comer', h3: 'Sabores poblanos', text: 'Busca mole poblano, chalupas, cemitas, molotes y dulces tradicionales. La zona del Centro Histórico concentra múltiples opciones; elige según tu presupuesto.' },
         { cls: 'nearby', span: 'Museo', h3: 'Casa de los Hermanos Serdán', text: 'Una de las visitas culturales más próximas, asociada al inicio de la Revolución Mexicana.' },
         { cls: 'nearby', span: 'Arte', h3: 'San Pedro Museo de Arte', text: 'Un buen complemento para cambiar del comercio artesanal a una lectura museística del patrimonio poblano.' },
         { cls: 'nearby', span: 'Patrimonio', h3: 'Casa de Alfeñique y Biblioteca Palafoxiana', text: 'Dos referencias clave del Centro Histórico que pueden integrarse al mismo recorrido peatonal.' }
@@ -154,7 +154,7 @@ export const content = {
     rutas: {
       eyebrow: 'Tu tipo de visita',
       h2: 'Rutas según el perfil del visitante',
-      lead: 'Tres recorridos sugeridos por ritmo y motivo. No recomendamos comercios concretos: solo tipos de experiencia y servicios.'
+      lead: 'Tres recorridos sugeridos por ritmo y motivo. Puedes seguirlos por tu cuenta sin reservar un tour.'
     },
     itinerarios: {
       eyebrow: 'Planifica tu recorrido',
@@ -190,7 +190,7 @@ export const content = {
       footerSources: 'Fuentes públicas',
       footerNotes: [
         'Este sitio es un proyecto independiente de información para visitantes; no tiene relación de dependencia con el H. Ayuntamiento de Puebla, el Gobierno del Estado de Puebla, la Secretaría de Turismo del Gobierno de México ni con la administración del mercado.',
-        'Las fuentes específicas se enlazan en el contenido. Los planes de visita son sugerencias editoriales; confirma con cada proveedor sus horarios y condiciones. No contiene recomendaciones comerciales pagadas.',
+        'Las fuentes específicas se enlazan en el contenido. Los planes de visita son sugerencias editoriales; confirma con cada proveedor sus horarios y condiciones. Podemos recibir una comisión por reservas realizadas a través del enlace de Viator en el mapa de Puebla.',
         'Las tres ilustraciones originales se identifican como conceptuales y se ofrecen bajo CC0. Créditos y archivos: /CREDITS.txt.',
         '© 2026 Guía de El Parián Puebla. Ilustraciones originales: CC0; otros contenidos según sus derechos aplicables.'
       ],
@@ -279,7 +279,7 @@ export const content = {
     servicios: {
       eyebrow: 'Services and amenities',
       h2: 'What is around the market',
-      lead: 'El Parián does not advertise its own services for visitors, but the city center offers what is needed for a comfortable visit. This guide mentions types of service, not specific businesses.'
+      lead: 'El Parián does not advertise its own services for visitors, but the city center offers what is needed for a comfortable visit. This section describes local services.'
     },
     comoLlegar: {
       eyebrow: 'Getting around',
@@ -310,7 +310,7 @@ export const content = {
       h2: 'Flavors and nearby places',
       lead: 'El Parián works best as a stop within a walk through the Historic Center.',
       cards: [
-        { cls: 'nearby food', span: 'Eat', h3: 'Pueblan flavors', text: 'Look for mole poblano, chalupas, cemitas, molotes and traditional sweets. The Historic Center area concentrates multiple options; this guide does not prioritize specific businesses.' },
+        { cls: 'nearby food', span: 'Eat', h3: 'Pueblan flavors', text: 'Look for mole poblano, chalupas, cemitas, molotes and traditional sweets. The Historic Center area concentrates multiple options; choose according to your budget.' },
         { cls: 'nearby', span: 'Museum', h3: 'Casa de los Hermanos Serdán', text: 'One of the closest cultural visits, linked to the beginning of the Mexican Revolution.' },
         { cls: 'nearby', span: 'Art', h3: 'San Pedro Museo de Arte', text: 'A good complement to switch from craft commerce to a museum reading of Pueblan heritage.' },
         { cls: 'nearby', span: 'Heritage', h3: 'Casa de Alfeñique and Biblioteca Palafoxiana', text: 'Two key references of the Historic Center that can be added to the same walking route.' }
@@ -345,7 +345,7 @@ export const content = {
     rutas: {
       eyebrow: 'Your type of visit',
       h2: 'Routes by visitor profile',
-      lead: 'Three suggested routes by pace and purpose. We do not recommend specific businesses: only types of experience and services.'
+      lead: 'Three suggested routes by pace and purpose. You can follow them independently without booking a tour.'
     },
     itinerarios: {
       eyebrow: 'Plan your route',
@@ -381,7 +381,7 @@ export const content = {
       footerSources: 'Public sources',
       footerNotes: [
         'This site is an independent information project for visitors; it has no dependency relationship with the H. Ayuntamiento de Puebla, the Government of the State of Puebla, the Tourism Secretariat of the Government of Mexico, or the market administration.',
-        'Specific sources are linked in the content. Visit plans are editorial suggestions; confirm hours and conditions with each provider. It contains no paid commercial recommendations.',
+        'Specific sources are linked in the content. Visit plans are editorial suggestions; confirm hours and conditions with each provider. We may earn a commission on bookings through the Viator link on the Puebla map.',
         'Original illustrations are labelled conceptual and offered under CC0.',
         '© 2026 Guía de El Parián Puebla. Original illustrations: CC0; other content subject to its applicable rights.'
       ],
