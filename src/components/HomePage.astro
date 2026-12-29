@@ -318,6 +318,7 @@ const guideSections = locale === 'es' ? (['mercado', 'visita', 'cerca', 'comer',
 <section class="section" id="rutas">
   <div class="wrap">
     <div class="section-heading"><div><p class="eyebrow">{copy.rutas.eyebrow}</p><h2>{copy.rutas.h2}</h2></div><p>{copy.rutas.lead}</p></div>
+    <p><a class="button" href={prefix + '/puebla-travel-map/'}>{locale === 'es' ? 'Mapa de Puebla · 5 rutas' : 'Puebla map · 5 routes'}</a></p>
     <div class="route-grid">
       {data.audienceRoutes.map((r) => (
         <article class="route-card">

@@ -77,6 +77,7 @@ const schema = {
         </div>
         <p>Estas URLs desarrollan búsquedas concretas sin repetir contenido vacío. Cada una enlaza con otras páginas cercanas del mismo clúster.</p>
       </div>
+      {section === 'rutas' && <p><a class="button" href="/puebla-travel-map/">Mapa de Puebla · 5 rutas</a></p>}
       <div class="guide-directory-grid">
         {pages.map((page) => (
           <article class="guide-directory-card guide-directory-card--page">

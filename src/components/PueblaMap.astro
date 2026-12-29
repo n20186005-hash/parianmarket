@@ -1,0 +1,130 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { officialForecastUrl } from '../lib/weather';
+interface Props { locale: 'es' | 'en' }
+const { locale } = Astro.props;
+const t = (es:string,en:string) => locale === 'es' ? es : en;
+const title = t('Mapa de Puebla desde El Parián | 5 rutas y tiempos','Puebla travel map from El Parián | 5 routes and travel times');
+const description = t('Elige entre cinco rutas por Puebla y Cholula. Compara caminatas, traslados y visitas con niños desde el mercado El Parián.', 'Choose one of five Puebla and Cholula routes from El Parián. Compare walks, travel times, family stops and museum visits.');
+const routes = [
+  {
+    name:t('Arte a pie','Art walk'), time:'2–3 h', color:'#a03d23',
+    note:t('Para ver cómo cambia el arte de la calle al puesto. Haz la foto antes de comprar y pide permiso para retratar a los artistas.','For a closer look at art on the street and at the stalls. Take photos before you have bags to carry and ask before photographing artists.'),
+    stops:[
+      ['Teatro Principal','15–20 min',t('Por la mañana, camina 5–10 min al norte desde El Parián. Mira la fachada desde la plaza, sin entrada.','Walk north from El Parián for 5–10 min in the morning. See the façade from the square for free.'),'/cerca/teatro-principal/'],
+      ['Barrio del Artista','25–40 min',t('Vuelve a pie hacia el sur en 3–8 min. Sigue los caballetes por la plazuela. Para un taller, acuerda hora y precio con el estudio antes de ir.','Head south on foot for 3–8 min. Follow the easels through the square. For a workshop, arrange a time and price with the studio before you go.'),'/cerca/barrio-del-artista/'],
+      ['El Parián','45–70 min',t('Camina 3–5 min hasta la 6 Norte. A media mañana compara dos puestos y pide que envuelvan la cerámica. Entrada libre.','Walk 3–5 min to 6 Norte. Compare two stalls in the late morning and ask for ceramics to be wrapped. Free entry.'),'/mercado/que-comprar/']
+    ],
+    link:'/rutas/arte-y-artesanias/',label:t('Más sobre arte y artesanías','Market crafts')
+  },
+  {
+    name:t('Verde urbano','Urban nature'),time:'4–5 h',color:'#17624b',
+    note:t('Para observar aves y descansar a la sombra al suroeste del centro. Recorrido autónomo por espacios abiertos. Confirma accesos en la entrada y deja 25–45 min para volver en taxi.','For birdwatching and shade southwest of downtown. Explore the outdoor areas independently. Check access at each gate and allow 25–45 min for the taxi back.'),
+    stops:[
+      ['Jardín del Arte','40–60 min',t('Sal temprano en taxi desde El Parián (20–40 min). Busca aves junto al agua sin alimentarlas. No hace falta contratar guía.','Take an early taxi from El Parián (20–40 min). Watch birds by the water without feeding them. No guide needed.')],
+      ['Estrella de Puebla','15–25 min',t('Sigue hacia el este por el paso peatonal señalizado (20–35 min). Si está cerrado, toma taxi (10–20 min). Usa la rueda como referencia para una pausa, sin comprar boleto.','Follow the signed pedestrian crossing east (20–35 min). If closed, take a taxi (10–20 min). Use the wheel as a landmark for a break without buying a ride.')],
+      ['Ecoparque Metropolitano','45–60 min',t('Taxi al sur (10–25 min). Antes de comer, compara la vegetación de ribera con la del jardín. Sigue los senderos públicos y evita la orilla si llueve.','Taxi south (10–25 min). Before lunch, compare riverside vegetation with the garden. Stay on public trails and avoid the bank in rain.')]
+    ],
+    link:'https://puebla.gob.mx/index.php/noticias/item/22619-parques-estatales-operan-con-horario-normal', label:t('Parques del estado','State parks')
+  },
+  {
+    name:t('Vistas y lago','Views and lake'),time:'3–4 h',color:'#195a9e',
+    note:t('Puebla está tierra adentro. En Los Fuertes puedes combinar vistas de la ciudad con reflejos en el lago. Revisa el museo antes de salir y reserva 15–30 min para volver en taxi.','Puebla is inland. Head to Los Fuertes for skyline views and reflections on the lake. Check the museum before leaving and allow 15–30 min for a taxi back.'),
+    stops:[
+      ['Fuerte de Loreto','35–55 min',t('Taxi desde El Parián (15–30 min). Empieza a media mañana por el fuerte. Consulta la tarifa del INAH si entras al museo.','Taxi from El Parián (15–30 min). Start at the fort in midmorning. Check INAH admission if visiting the museum.')],
+      ['Mirador La Mantarraya','20–30 min',t('Camina 10–20 min por los senderos de la loma. Si hay buena visibilidad, busca los tejados del centro desde el mirador público.','Walk 10–20 min along the hillside paths. In clear weather, look for downtown rooftops from the public viewpoint.')],
+      ['Lago de la Concordia','30–45 min',t('Baja a pie en 10–20 min. Pasea por el borde habilitado antes de comer. No necesitas reservar lancha.','Walk downhill for 10–20 min. Follow the open lakeside path before lunch. No boat booking needed.')]
+    ],
+    link:'https://lugares.inah.gob.mx/es/node/4889',label:t('Visita al fuerte · INAH','Fort visitor information · INAH')
+  },
+  {
+    name:t('Con niños','With kids'),time:'3–4 h',color:'#733f87',
+    note:t('Para familias que prefieren tramos cortos. Elige una sala y deja que cada niño busque una figura de animal. Acuerda un punto de reunión antes de entrar al mercado.','For families who prefer short walks. Pick one gallery and challenge each child to spot an animal figure. Agree on a meeting place before entering the market.'),
+    stops:[
+      ['Los Sapos','20–30 min',t('Desde El Parián camina 5–10 min hacia el sur por la mañana. Busca tres colores en las fachadas desde la calle, sin boleto.','Walk south from El Parián for 5–10 min in the morning. Spot three façade colours from the street for free.'),'/cerca/los-sapos/'],
+      ['Museo Amparo','45–70 min',t('Camina 8–15 min hacia el poniente. Revisa tarifa y día de cierre. Si te interesa una actividad infantil, confirma edad y cupo antes de salir.','Walk west for 8–15 min. Check admission and closing days. For a children’s activity, confirm ages and places before leaving.'),'/cerca/museo-amparo/'],
+      ['Zócalo','30–50 min',t('Camina 5–10 min al norte. Descansa en la plaza pública al mediodía antes de comer. Regresa a El Parián en 10–15 min a pie.','Walk north for 5–10 min. Rest in the public square at noon before lunch. Walk back to El Parián in 10–15 min.'),'/cerca/zocalo-y-catedral/']
+    ],
+    link:'https://museoamparo.com/visita',label:t('Planear la visita al Amparo','Plan an Amparo visit')
+  },
+  {
+    name:t('Pueblos de Cholula','Cholula villages'),time:'6–8 h',color:'#835410',
+    note:t('Para viajeros interesados en la arquitectura de los pueblos al oeste de Puebla. Pacta esperas, comida y regreso en coche antes de salir. En los templos respeta el culto y guarda la cámara.','For village architecture west of Puebla. Agree on driver waiting time, lunch and the return before leaving. Respect services and put your camera away inside churches.'),
+    stops:[
+      ['Zona Arqueológica de Cholula','75–100 min',t('Coche desde El Parián (30–60 min). Recorre las áreas abiertas por la mañana. Consulta el boleto del INAH y no cuentes con entrar a los túneles.','Drive from El Parián (30–60 min). Explore open areas in the morning. Check INAH tickets and plan without relying on tunnel access.')],
+      ['Santa María Tonantzintla','30–45 min',t('En coche al sur (15–25 min). A mediodía observa la fachada desde la plaza. Pregunta por acceso y cooperación antes de entrar.','Drive south (15–25 min). At midday study the façade from the square. Ask about entry and contributions before going inside.')],
+      ['San Francisco Acatepec','25–40 min',t('En coche al sureste (10–20 min). Después de comer busca los azulejos de la fachada desde fuera, sin reservar. Calcula 35–65 min de vuelta a Puebla.','Drive southeast (10–20 min). After lunch look for tiles on the façade from outside, no booking needed. Allow 35–65 min back to Puebla.')]
+    ],
+    link:'https://lugares.inah.gob.mx/es/node/5678',label:t('Acceso a Cholula · INAH','Cholula admission · INAH')
+  }
+];
+const faq = [
+  [t('¿Solo tengo dos horas?', 'Only two hours?'),t('Haz la ruta 1 con visitas cortas. Si vas a encargar cerámica, empieza por el mercado y vuelve a recogerla al final.','Take route 1 with short stops. If ordering ceramics, start at the market and collect them on your way back.')],
+  [t('¿Qué ruta funciona sin coche?', 'Which walks work without a car?'),t('La 1 y la 4 salen a pie del mercado. Con carriola, evita los adoquines de Los Sapos y ve directo al museo.','Routes 1 and 4 start on foot at the market. With a stroller, skip the cobbles at Los Sapos and go straight to the museum.')],
+  [t('¿Qué hago si llueve?', 'What if it rains?'),t('Cambia la loma o el río por el Amparo si abre ese día. En temporada de lluvias, deja los exteriores para la mañana.','Swap the hill or river for the Amparo if open that day. In the rainy season, keep outdoor stops for the morning.')],
+  [t('¿Puedo sumar Cholula a la visita?', 'Can I add Cholula to my market day?'),t('Dedica un día a la ruta 5 y compra otro día. El regreso depende del tráfico y los puestos no cierran todos a la misma hora.','Give route 5 a full day and shop another day. Return traffic varies and stalls close at different times.')]
+];
+---
+<BaseLayout locale={locale} title={title} description={description}
+  socialImage={{
+    path: '/images/parian-concept.png',
+    alt: t('Ilustración conceptual de arcos y cerámica inspirada en El Parián', 'Conceptual illustration of arches and ceramics inspired by El Parián')
+  }}>
+<article class="atlas wrap">
+  <p class="eyebrow">El Parián · Puebla · México</p>
+  <h1>{t('Mapa de Puebla en cinco rutas desde El Parián','Puebla in five routes from El Parián')}</h1>
+  <p>{t('¿Cuánto puedes recorrer antes de cargar con las compras? Elige arte o una salida familiar a pie desde el mercado. Para parques, miradores o pueblos, aparta medio día o más. Los tiempos son estimaciones con margen para pausas y tráfico.', 'How far can you explore before carrying your shopping? Walk from the market for art or a family outing. Set aside half a day or more for parks, viewpoints or villages. Times are planning estimates with room for breaks and traffic.')}</p>
+  <div class="key">
+    <svg viewBox="0 0 300 248" role="img" aria-label={t('Centro y rutas hacia Los Fuertes al norte, Cholula al oeste y parques al suroeste.','City centre with Los Fuertes to the north, Cholula west and parks southwest.')}>
+      <path d="M0 165 Q100 125 139 157 T300 197 V248 H0Z" fill="#dae8d3"/>
+      <path d="M108 134 Q155 165 145 185 T179 248" fill="none" stroke="#92c4ce" stroke-width="6"/>
+      <path d="M16 66 L49 20 82 66ZM63 66L83 36 107 66Z" fill="#e1ceac"/>
+      <path d="M35 40L49 20 64 41 50 36Z" fill="white"/>
+      <text x="15" y="92">Cholula</text><text x="142" y="93">El Parián</text>
+      <text x="134" y="25">Los Fuertes</text><text x="181" y="219">Angelópolis</text>
+      <text x="275" y="24">N</text><path d="M280 30l-6 16 6-4 6 4Z" fill="#193655"/>
+      {[[[238,68],[239,87],[231,106]],[[105,177],[138,188],[164,224]],[[207,41],[231,46],[251,40]],[[228,137],[184,153],[176,117]],[[36,113],[43,152],[70,176]]].map((points,i)=>(
+        <g>
+          <polyline points={points.map(p=>p.join(',')).join(' ')} stroke={routes[i].color} stroke-width="4" fill="none" stroke-dasharray="5 3"/>
+          {points.map(([x,y],k)=><circle cx={x} cy={y} r={k ? 5 : 12} fill={routes[i].color} stroke="white" stroke-width="2"/>)}
+          <text x={points[0][0]} y={points[0][1]+5} text-anchor="middle" fill="white">{i+1}</text>
+        </g>
+      ))}
+    </svg>
+    <nav aria-label={t('Elegir ruta','Choose a route')}>
+      {routes.map((r,i)=><a href={'#route-'+(i+1)} style={{color:r.color}}>{i+1} · {r.name} <small>{r.time}</small></a>)}
+    </nav>
+  </div>
+  <small>{t('Esquema sin escala. El número marca la primera parada de cada recorrido.','Schematic, not to scale. Each number marks the first stop of a route.')}</small>
+  {routes.map((r,i)=><section id={'route-'+(i+1)} style={{'--route':r.color}}>
+    <p class="eyebrow">{r.time}</p><h2>{i+1} · {r.name}</h2><p>{r.note}</p>
+    <ol>{r.stops.map(([name,time,detail,path])=><li>
+      <strong>{path && locale==='es' ? <a href={path}>{name}</a> : name}</strong> · {time}<br/>{detail}
+    </li>)}</ol>
+    <a href={locale==='en' && i===0 ? '/en/#artesanias' : r.link}>{r.label}</a>
+  </section>)}
+  <section>
+    <h2>{t('Antes de salir','Before you go')}</h2>
+    <p>{t('Llega entre semana a media mañana para comparar puestos con calma. Lleva pesos en billetes pequeños, pregunta si aceptan tarjeta y acuerda la tarifa del taxi. Guarda el mapa sin conexión, la dirección del hotel, copias del pasaporte, requisitos de visa y seguro. Comprueba si necesitas adaptador para enchufes A/B.','Try a weekday midmorning for unhurried browsing. Carry small peso notes, ask about cards and agree on taxi fares. Save an offline map, hotel address, passport copies, visa requirements and insurance details. Check whether you need an adapter for A/B sockets.')}</p>
+    <p>{t('Lleva la bolsa cerrada en las aglomeraciones. En una emergencia llama al 911. Consulta el','Keep your bag zipped in crowds. In an emergency call 911. Check the')} <a href={officialForecastUrl}>{t('pronóstico del SMN','SMN forecast')}</a> · <a href={t('/visita/como-llegar/','/en/#como-llegar')}>{t('Cómo llegar','Getting here')}</a> · <a href={t('/rutas/con-ninos/','/en/#rutas')}>{t('Más planes con niños','More route ideas')}</a></p>
+    <h2>{t('Preguntas frecuentes','Frequently asked questions')}</h2>
+    {faq.map(([q,a])=><details><summary>{q}</summary><p>{a}</p></details>)}
+  </section>
+</article>
+</BaseLayout>
+<style>
+.atlas{max-width:850px;padding-block:3rem;overflow-wrap:anywhere;font-size:1.075rem}
+.atlas h1{font-size:clamp(2.25rem,6vw,4rem)}
+.key{display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:1rem}
+svg{width:100%;background:#f2e5cd;border-radius:20px;font:bold 14px Georgia,serif;fill:var(--blue2)}
+nav a,summary{display:block;padding:.8rem .25rem;border-bottom:1px solid #cbb79d;cursor:pointer;font-weight:700}
+small{font-size:.88rem}
+nav small{display:inline-block}
+section{scroll-margin-top:110px;border-top:4px solid var(--route,var(--blue));margin-top:2rem;padding-top:1.5rem}
+h2{font-size:clamp(1.7rem,4vw,2.4rem);color:var(--route,var(--blue2));margin:.5rem 0}
+ol{padding-left:1.7rem}li{margin:1rem 0;padding-left:.4rem}li::marker{color:var(--route);font-weight:bold}
+section a{color:var(--blue);text-decoration:underline}a:focus-visible,summary:focus-visible{outline:3px solid var(--blue)}
+summary{display:list-item}
+@media(max-width:720px){.key{grid-template-columns:1fr}}
+</style>
+

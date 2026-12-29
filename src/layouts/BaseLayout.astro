@@ -12,12 +12,14 @@ interface Props {
   title: string;
   description: string;
   schema?: Record<string, unknown> | Record<string, unknown>[];
+  socialImage?: { path: string; alt: string };
   noindex?: boolean;
   alternateLocales?: boolean;
   showLangSwitch?: boolean;
 }
 const { locale, title, description, schema, noindex = false, alternateLocales = true, showLangSwitch = true } = Astro.props;
 const copy = content[locale];
+const imagePath = Astro.props.socialImage?.path ?? '/images/el-parian-hero.jpg';
 const pagePath = Astro.url.pathname === '/404/' ? '/404' : Astro.url.pathname;
 const canonical = Astro.site ? new URL(pagePath, Astro.site).href : undefined;
 const origin = Astro.site ? Astro.site.origin : undefined;
@@ -51,8 +53,8 @@ const enUrl = origin ? `${origin}/en${topic}${topic === '/404' ? '/' : ''}` : un
     <meta property="og:description" content={description} />
     {canonical && <meta property="og:url" content={canonical} />}
     <meta property="og:site_name" content={SITE_NAME} />
-    <meta property="og:image" content={Astro.site ? new URL('/images/el-parian-hero.jpg', Astro.site).href : '/images/el-parian-hero.jpg'} />
-    <meta property="og:image:alt" content={copy.breadcrumbHome === 'Inicio' ? 'Fotografía de los puestos del mercado El Parián' : 'Photograph of market stalls at El Parián'} />
+    <meta property="og:image" content={Astro.site ? new URL(imagePath, Astro.site).href : imagePath} />
+    <meta property="og:image:alt" content={Astro.props.socialImage?.alt ?? (copy.breadcrumbHome === 'Inicio' ? 'Fotografía de los puestos del mercado El Parián' : 'Photograph of market stalls at El Parián')} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
